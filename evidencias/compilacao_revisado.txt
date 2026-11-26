@@ -1,0 +1,2 @@
+Compilação de revisado/ProcessadorPedidos.java e testes/TestesProcessadorPedidos.java 
+concluída sem erros e sem avisos (código de saída 0).
