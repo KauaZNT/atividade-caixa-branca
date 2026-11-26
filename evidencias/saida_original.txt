@@ -1,0 +1,169 @@
+Testes de ProcessadorPedidos (Java 21.0.13.1)
+Pasta das classes: out/original
+
+[PASSOU] CT-A01 | calcularAcrescimo | A1 (1-2-3-9)
+          entrada:   ("PIX", 100.0, 1)
+          esperado:  retorna 0.00 (PIX não tem acréscimo)
+          observado: retornou 0.0
+[PASSOU] CT-A02 | calcularAcrescimo | A2 (1-2-4-5-7-9)
+          entrada:   ("CREDITO", 100.0, 3)
+          esperado:  retorna 8.00 (crédito parcelado, 8%)
+          observado: retornou 8.0
+[PASSOU] CT-A03 | calcularAcrescimo | A3 (1-2-4-6-7-9)
+          entrada:   ("CREDITO", 100.0, 1)
+          esperado:  retorna 3.00 (crédito à vista, 3%)
+          observado: retornou 3.0
+[FALHOU] CT-A04 | calcularAcrescimo | A4 (1-2-8-9)
+          entrada:   ("DEBITO", 100.0, 1)
+          esperado:  IllegalArgumentException (forma de pagamento não suportada, P3)
+          observado: não lançou exceção; retornou 0.0
+[PASSOU] CT-A05 | calcularAcrescimo | A2 (limite: parcelas = 2)
+          entrada:   ("CREDITO", 100.0, 2)
+          esperado:  retorna 8.00 (2 é o menor valor com taxa de 8%)
+          observado: retornou 8.0
+[FALHOU] CT-A06 | calcularAcrescimo | A3 (parcelas inválida = 0)
+          entrada:   ("CREDITO", 100.0, 0)
+          esperado:  IllegalArgumentException (parcelas < 1, P4)
+          observado: não lançou exceção; retornou 3.0
+[FALHOU] CT-A07 | calcularAcrescimo | A3 (parcelas inválida = -1)
+          entrada:   ("CREDITO", 100.0, -1)
+          esperado:  IllegalArgumentException (parcelas < 1, P4)
+          observado: não lançou exceção; retornou 3.0
+[FALHOU] CT-A08 | calcularAcrescimo | A4 no original (default); A2 esperado
+          entrada:   ("credito", 100.0, 3)
+          esperado:  retorna 8.00 (forma de pagamento sem diferenciar maiúsculas, P3)
+          observado: retornou 0.0
+[PASSOU] CT-A09 | calcularAcrescimo | A1 (limite: subtotal = 0)
+          entrada:   ("PIX", 0.0, 1)
+          esperado:  retorna 0.00
+          observado: retornou 0.0
+[FALHOU] CT-A10 | calcularAcrescimo | 1-2 (exceção implícita no switch)
+          entrada:   (null, 100.0, 1)
+          esperado:  IllegalArgumentException (forma de pagamento obrigatória, P3)
+          observado: lançou NullPointerException: Cannot invoke "String.hashCode()" because "<local7>" is null
+[FALHOU] CT-A11 | calcularAcrescimo | A2 (subtotal negativo)
+          entrada:   ("CREDITO", -50.0, 3)
+          esperado:  IllegalArgumentException (subtotal negativo, P1)
+          observado: não lançou exceção; retornou -4.0
+[FALHOU] CT-A12 | calcularAcrescimo | A3 (precisão monetária)
+          entrada:   ("CREDITO", 33.33, 1)
+          esperado:  retorna exatamente 1.0 (3% de 33.33 = 0.9999 arredondado em 2 casas, P6)
+          observado: retornou 0.9998999999999999
+[PASSOU] CT-A13 | calcularAcrescimo | A2 (limite: subtotal = 0)
+          entrada:   ("CREDITO", 0.0, 2)
+          esperado:  retorna 0.00
+          observado: retornou 0.0
+[FALHOU] CT-A14 | calcularAcrescimo | A4 (string vazia)
+          entrada:   ("", 100.0, 1)
+          esperado:  IllegalArgumentException (forma de pagamento não suportada, P3)
+          observado: não lançou exceção; retornou 0.0
+[FALHOU] CT-P01 | processar | C1 (1-2-3-7-10-11-12-14)
+          entrada:   precos={}, "PIX", vip=false, 1
+          esperado:  IllegalArgumentException (pedido sem itens, P2)
+          observado: não lançou exceção; retornou true; ultimoTotal=0.0
+[FALHOU] CT-P02 | processar | C2 (1-2-3-4-6-3-7-10-11-12-14)
+          entrada:   precos={-10.0}, "PIX", vip=false, 1
+          esperado:  IllegalArgumentException (preço negativo, P1)
+          observado: não lançou exceção; retornou true; ultimoTotal=0.0
+[PASSOU] CT-P03 | processar | C3 (1-2-3-4-5-6-3-7-10-11-12-14)
+          entrada:   precos={50.0}, "PIX", vip=false, 1
+          esperado:  retorna true; ultimoTotal=50.00
+          observado: retornou true; ultimoTotal=50.0
+[PASSOU] CT-P04 | processar | C4 (1-2-3-4-5-6-3-7-8-10-11-12-14)
+          entrada:   precos={50.0}, "PIX", vip=true, 1
+          esperado:  retorna true; ultimoTotal=50.00 (VIP sem desconto: subtotal <= 100)
+          observado: retornou true; ultimoTotal=50.0
+[PASSOU] CT-P05 | processar | C5 (1-2-3-4-5-6-3-7-8-9-10-11-12-14)
+          entrada:   precos={200.0}, "PIX", vip=true, 1
+          esperado:  retorna true; ultimoTotal=180.00 (desconto VIP de 10%)
+          observado: retornou true; ultimoTotal=180.0
+[PASSOU] CT-P06 | processar | C6 (1-2-3-4-5-6-3-7-10-11-14)
+          entrada:   precos={50.0}, "PIX", vip=false, 1
+          esperado:  retorna false; ultimoTotal=0.00 (total <= 0 não é aprovado)
+          observado: retornou false; ultimoTotal=0.0
+[FALHOU] CT-P07 | processar | C7 (1-2-3-13-14)
+          entrada:   precos=null, "PIX", vip=false, 1
+          esperado:  IllegalArgumentException (lista de preços nula, P2)
+          observado: não lançou exceção; retornou false; ultimoTotal=0.0
+[FALHOU] CT-P08 | processar | C8 (1-2-3-7-10-13-14)
+          entrada:   precos={}, pagamento=null, vip=false, 1
+          esperado:  IllegalArgumentException (pedido sem itens e forma de pagamento nula, P2 e P3)
+          observado: não lançou exceção; retornou false; ultimoTotal=0.0
+[FALHOU] CT-P27 | processar | C8 com 1 iteração (1-2-3-4-5-6-3-7-10-13-14)
+          entrada:   precos={50.0}, pagamento=null, vip=false, 1
+          esperado:  IllegalArgumentException (forma de pagamento obrigatória, P3)
+          observado: não lançou exceção; retornou false; ultimoTotal=0.0
+[FALHOU] CT-P09 | processar | C3 seguido de C7 (estado entre chamadas)
+          entrada:   1º: precos={50.0}, "PIX", false, 1; 2º: precos=null, "PIX", false, 1
+          esperado:  1º retorna true; 2º lança IllegalArgumentException (P7); ultimoTotal continua 50.00
+          observado: 1º=true; 2º retornou true SEM lançar exceção (resultado do pedido anterior); ultimoTotal=50.0
+[PASSOU] CT-P10 | processar + calcularAcrescimo | C3 + A2
+          entrada:   precos={100.0}, "CREDITO", vip=false, 3
+          esperado:  retorna true; ultimoTotal=108.00
+          observado: retornou true; ultimoTotal=108.0
+[PASSOU] CT-P11 | processar + calcularAcrescimo | C3 + A3
+          entrada:   precos={100.0}, "CREDITO", vip=false, 1
+          esperado:  retorna true; ultimoTotal=103.00
+          observado: retornou true; ultimoTotal=103.0
+[PASSOU] CT-P12 | processar + calcularAcrescimo | C5 + A2
+          entrada:   precos={200.0}, "CREDITO", vip=true, 3
+          esperado:  retorna true; ultimoTotal=194.40 (180.00 + 8% de 180.00)
+          observado: retornou true; ultimoTotal=194.4
+[PASSOU] CT-P13 | processar | C4 (limite: subtotal = 100)
+          entrada:   precos={100.0}, "PIX", vip=true, 1
+          esperado:  retorna true; ultimoTotal=100.00 (sem desconto: a regra é subtotal > 100)
+          observado: retornou true; ultimoTotal=100.0
+[PASSOU] CT-P14 | processar | C5 (limite: subtotal = 100.01)
+          entrada:   precos={100.01}, "PIX", vip=true, 1
+          esperado:  retorna true; ultimoTotal=90.01 (desconto aplicado logo acima de 100)
+          observado: retornou true; ultimoTotal=90.009
+[FALHOU] CT-P15 | processar | C2 + C3 (NaN segue a aresta 4→6)
+          entrada:   precos={NaN, 10.0}, "PIX", vip=false, 1
+          esperado:  IllegalArgumentException (preço inválido, P1)
+          observado: não lançou exceção; retornou true; ultimoTotal=10.0
+[FALHOU] CT-P16 | processar | C3 (preço infinito)
+          entrada:   precos={Infinity}, "PIX", vip=false, 1
+          esperado:  IllegalArgumentException (preço inválido, P1)
+          observado: não lançou exceção; retornou true; ultimoTotal=Infinity
+[FALHOU] CT-P17 | processar | C3 com 2 iterações (precisão monetária)
+          entrada:   precos={0.1, 0.2}, "PIX", vip=false, 1
+          esperado:  retorna true; ultimoTotal exatamente 0.3 (P6)
+          observado: retornou true; ultimoTotal=0.30000000000000004
+[FALHOU] CT-P18 | processar | C3 (limite: total = 0)
+          entrada:   precos={0.0}, "PIX", vip=false, 1
+          esperado:  retorna false; ultimoTotal=0.00 (total não positivo não é aprovado, P6)
+          observado: retornou true; ultimoTotal=0.0
+[FALHOU] CT-P19 | processar + calcularAcrescimo | C3 + A3 (parcelas = 0)
+          entrada:   precos={100.0}, "CREDITO", vip=false, 0
+          esperado:  IllegalArgumentException (parcelas < 1, P4)
+          observado: não lançou exceção; retornou true; ultimoTotal=103.0
+[FALHOU] CT-P20 | processar + calcularAcrescimo | C3 + A4 no original; A2 esperado
+          entrada:   precos={100.0}, "credito", vip=false, 3
+          esperado:  retorna true; ultimoTotal=108.00 (acréscimo de 8% não pode ser perdido por causa de minúsculas)
+          observado: retornou true; ultimoTotal=100.0
+[PASSOU] CT-P21 | processar | C3 com 3 iterações do laço
+          entrada:   precos={10.0, 20.5, 30.0}, "PIX", vip=false, 1
+          esperado:  retorna true; ultimoTotal=60.50
+          observado: retornou true; ultimoTotal=60.5
+[FALHOU] CT-P22 | processar | C3 + C2 (2 iterações: item válido e inválido)
+          entrada:   precos={50.0, -10.0}, "PIX", vip=false, 1
+          esperado:  IllegalArgumentException (item inválido não pode ser descartado em silêncio, P1)
+          observado: não lançou exceção; retornou true; ultimoTotal=50.0
+[PASSOU] CT-P23 | getUltimoTotal | (sem grafo)
+          entrada:   -
+          esperado:  retorna 0.00
+          observado: retornou 0.0
+[PASSOU] CT-P24 | processar | C3 duas vezes (atualização do estado)
+          entrada:   1º: precos={50.0}; 2º: precos={80.0} ("PIX", false, 1)
+          esperado:  ambos retornam true; ultimoTotal=80.00
+          observado: 1º=true; 2º=true; ultimoTotal=80.0
+[FALHOU] CT-P25 | processar | C8 com 1 iteração, por test double (aresta 10→13)
+          entrada:   precos={50.0}, "PIX", vip=false, 1
+          esperado:  a IllegalStateException chega ao chamador (P8: nenhuma exceção é engolida)
+          observado: não lançou exceção; retornou false; ultimoTotal=0.0
+[PASSOU] CT-P26 | processar + calcularAcrescimo | C5 + A2 (interação entre os métodos)
+          entrada:   precos={200.0}, "CREDITO", vip=true, 3
+          esperado:  calcularAcrescimo é chamado 1 vez com ("CREDITO", 180.00, 3), ou seja, sobre o subtotal já com desconto; total 194.40
+          observado: retornou true; chamadas=1; pagamento=CREDITO; subtotal=180.0; parcelas=3; ultimoTotal=194.4
+
+RESUMO: 41 casos | 19 passaram | 22 falharam

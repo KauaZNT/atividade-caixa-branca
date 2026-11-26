@@ -1,0 +1,28 @@
+digraph calcularAcrescimo {
+  rankdir=TB; nodesep=0.45; ranksep=0.5;
+  labelloc=t; fontname="Helvetica"; fontsize=15; label="Grafo de fluxo de controle - calcularAcrescimo (original, linhas 6 a 23)";
+  node [shape=ellipse, style=filled, fillcolor="#eef3fb", color="#33415c", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, color="#33415c"];
+  1 [label="N1\ndouble acrescimo = 0;\n(L7)", penwidth=3];
+  2 [label="N2\nswitch (pagamento)\n(L8)", fillcolor="#fff2cc"];
+  3 [label="N3\ncase \"PIX\":\nacrescimo = 0; break;\n(L9-11)"];
+  4 [label="N4\ncase \"CREDITO\":\nif (parcelas > 1)\n(L12-13)", fillcolor="#fff2cc"];
+  5 [label="N5\nacrescimo = subtotal * 0.08;\n(L14)"];
+  6 [label="N6\nacrescimo = subtotal * 0.03;\n(L16)"];
+  7 [label="N7\nbreak;\n(L18)"];
+  8 [label="N8\ndefault:\nacrescimo = 0;\n(L19-20)"];
+  9 [label="N9\nreturn acrescimo;\n(L22)", peripheries=2];
+  1 -> 2 [];
+  2 -> 3 [label="\"PIX\""];
+  2 -> 4 [label="\"CREDITO\""];
+  2 -> 8 [label="default"];
+  3 -> 9 [label="break"];
+  4 -> 5 [label="V (parcelas > 1)"];
+  4 -> 6 [label="F"];
+  5 -> 7 [];
+  6 -> 7 [];
+  7 -> 9 [label="break"];
+  8 -> 9 [label="fim do switch"];
+  legenda [shape=plaintext, style="", fontsize=10, label="Legenda: nó amarelo = decisão; borda vermelha = ponto que pode lançar exceção; tracejado vermelho = aresta excepcional; pontilhado cinza = aresta inalcançável; borda dupla = saída."];
+  9 -> legenda [style=invis];
+}

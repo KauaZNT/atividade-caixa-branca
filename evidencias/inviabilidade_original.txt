@@ -1,0 +1,4 @@
+Pedidos aleatórios executados : 200000
+processar retornou true       : 200000
+processar retornou false      : 0
+CONCLUSÃO: o ramo 'total < 0' (aresta 11→14) nunca foi executado; a decisão da linha 37 é invariável.

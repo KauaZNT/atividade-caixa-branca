@@ -1,0 +1,64 @@
+======================================================================
+calcularAcrescimo
+======================================================================
+N (nós)                 = 9
+E (arestas)             = 11
+P (componentes)         = 1
+V(G) = E - N + 2P       = 11 - 9 + 2*1 = 4
+Decisões D (n-1 por nó) = 3 -> V(G) = D + 1 = 4
+Nó(s) de saída          = [9] (deve haver um só)
+Grafo planar            = True
+Regiões (faces)         = 4 (R = E - N + 2 = 4)
+
+Caminhos básicos (cada um deve acrescentar ao menos uma aresta nova):
+  A1: 1-2-3-9 | arestas novas: 1->2, 2->3, 3->9
+  A2: 1-2-4-5-7-9 | arestas novas: 2->4, 4->5, 5->7, 7->9
+  A3: 1-2-4-6-7-9 | arestas novas: 4->6, 6->7
+  A4: 1-2-8-9 | arestas novas: 2->8, 8->9
+
+Posto (rank) da matriz de caminhos = 4 | nº de caminhos = 4
+Arestas não cobertas pelo conjunto = nenhuma
+CONFERÊNCIA OK: V(G) = D + 1 = regiões = posto = nº de caminhos = 4
+
+Faces (nós que formam cada região; a maior é a região externa):
+  face 1: [2, 3, 9, 8]
+  face 2: [4, 6, 7, 5]
+  face 3: [2, 8, 9, 7, 6, 4]
+  face 4: [1, 2, 4, 5, 7, 9, 3, 2]
+
+======================================================================
+processar
+======================================================================
+N (nós)                 = 14
+E (arestas)             = 20
+P (componentes)         = 1
+V(G) = E - N + 2P       = 20 - 14 + 2*1 = 8
+Decisões D (n-1 por nó) = 7 -> V(G) = D + 1 = 8
+Nó(s) de saída          = [14] (deve haver um só)
+Grafo planar            = True
+Regiões (faces)         = 8 (R = E - N + 2 = 8)
+
+Caminhos básicos (cada um deve acrescentar ao menos uma aresta nova):
+  C1: 1-2-3-7-10-11-12-14 | arestas novas: 1->2, 2->3, 3->7, 7->10, 10->11, 11->12, 12->14
+  C2: 1-2-3-4-6-3-7-10-11-12-14 | arestas novas: 3->4, 4->6, 6->3
+  C3: 1-2-3-4-5-6-3-7-10-11-12-14 | arestas novas: 4->5, 5->6
+  C4: 1-2-3-4-5-6-3-7-8-10-11-12-14 | arestas novas: 7->8, 8->10
+  C5: 1-2-3-4-5-6-3-7-8-9-10-11-12-14 | arestas novas: 8->9, 9->10
+  C6: 1-2-3-4-5-6-3-7-10-11-14 | arestas novas: 11->14
+  C7: 1-2-3-13-14 | arestas novas: 3->13, 13->14
+  C8: 1-2-3-7-10-13-14 | arestas novas: 10->13
+
+Posto (rank) da matriz de caminhos = 8 | nº de caminhos = 8
+Arestas não cobertas pelo conjunto = nenhuma
+CONFERÊNCIA OK: V(G) = D + 1 = regiões = posto = nº de caminhos = 8
+
+Faces (nós que formam cada região; a maior é a região externa):
+  face 1: [3, 4, 6]
+  face 2: [4, 5, 6]
+  face 3: [7, 8, 10]
+  face 4: [8, 9, 10]
+  face 5: [11, 12, 14]
+  face 6: [3, 7, 10, 13]
+  face 7: [10, 11, 14, 13]
+  face 8: [1, 2, 3, 13, 14, 12, 11, 10, 9, 8, 7, 3, 6, 5, 4, 3, 2]
+
